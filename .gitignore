@@ -1,0 +1,44 @@
+# Arquivos e pastas gerados pelo Build (Maven/Gradle)
+/target/
+/build/
+/out/
+
+# Arquivos de log
+*.log
+*.log.*
+
+# Arquivos temporários e de cache do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos de configuração da IDE (IntelliJ)
+.idea/
+*.iml
+*.iws
+
+# Arquivos de configuração da IDE (VSCode)
+.vscode/
+
+# Arquivos de configuração da IDE (Eclipse)
+.classpath
+.project
+.settings/
+
+# Arquivos de dependências locais do Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Arquivos de configuração de ambiente (NUNCA versione segredos)
+# Se você usar um arquivo .env para guardar senhas, descomente a linha abaixo
+# .env
+
+# Arquivos gerados pelo Spring Boot DevTools
+spring-boot-devtools-build-info.properties
+
+# Pacotes de dependências do Node (caso use front-end no mesmo projeto)
+/node_modules/
+
+# Arquivos de build do front-end
+/dist/
+/.angular/
