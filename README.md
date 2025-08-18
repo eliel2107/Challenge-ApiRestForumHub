@@ -1,6 +1,27 @@
 # 🚀 FórumHub API - Challenge Back End Alura
 
-Este repositório contém a **API RESTful do FórumHub**, um projeto desenvolvido como parte do *Challenge Back End* da Alura. A aplicação simula o back-end de um fórum de discussão, permitindo que usuários gerenciem tópicos, respostas e perfis de forma segura e estruturada.
+Este repositório contém a **API RESTful do FórumHub**, um projeto desenvolvido como parte do *Challenge Back End* da Alura.  
+A aplicação simula o back-end de um fórum de discussão, permitindo que usuários gerenciem tópicos, respostas e perfis de forma segura e estruturada.
+
+---
+
+## 📑 Sumário
+
+- [Badges](#-badges)  
+- [Sobre o Projeto](#-sobre-o-projeto)  
+- [Funcionalidades](#-funcionalidades-principais)  
+- [Tecnologias](#️-tecnologias-utilizadas)  
+- [Como Executar](#️-como-executar-o-projeto)  
+- [Estrutura do Projeto](#-estrutura-do-projeto)  
+- [Demonstração](#-demonstração-da-aplicação)  
+- [Exemplo de Uso da API](#-exemplo-de-uso-da-api)  
+- [Testes](#-testes)  
+- [Endpoints](#-endpoints-da-api)  
+- [Roadmap](#-roadmap)  
+- [Contribuição](#-contribuição)  
+- [Autor](#-autor)  
+- [Agradecimentos](#-agradecimentos)  
+- [Licença](#-licença)  
 
 ---
 
@@ -13,117 +34,58 @@ Este repositório contém a **API RESTful do FórumHub**, um projeto desenvolvid
 ![Swagger](https://img.shields.io/badge/-Swagger-%23Clojure?style=for-the-badge&logo=swagger&logoColor=white)
 ![Maven](https://img.shields.io/badge/Apache%20Maven-C71A36?style=for-the-badge&logo=Apache%20Maven&logoColor=white)
 ![JUnit Tests](https://img.shields.io/badge/JUnit-Passing-brightgreen?style=for-the-badge&logo=testing-library)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Build](https://img.shields.io/badge/build-passing-brightgreen)
 
 ---
 
 ## 📖 Sobre o Projeto
 
-O **FórumHub** é uma API REST que simula o sistema de um fórum online, focando nas interações de criação e gerenciamento de tópicos de discussão. O projeto foi construído com **Spring Boot 3.3.2**, utilizando **Java 17**, e oferece um sistema completo de **CRUD**, autenticação com **JWT**, versionamento de banco com **Flyway**, e documentação com **Swagger**.
+O **FórumHub** é uma API REST que simula o sistema de um fórum online, focando nas interações de criação e gerenciamento de tópicos de discussão.  
+O projeto foi construído com **Spring Boot 3.3.2**, utilizando **Java 17**, e oferece:  
+
+- Sistema completo de **CRUD**  
+- Autenticação com **JWT**  
+- Versionamento de banco com **Flyway**  
+- Documentação automática com **Swagger**  
 
 ---
 
 ## 🧩 Funcionalidades Principais
 
 - 🔐 **Autenticação de Usuários**
-    - `POST /login`: Gera token JWT
-    - Autenticação baseada em Bearer Token
-
-- 👤 **Gerenciamento de Usuários**
-    - `POST /usuarios`: Cadastro de novos usuários
-    - `GET /usuarios/me`: Retorna dados do usuário autenticado
-
-- 📌 **Gerenciamento de Tópicos**
-    - `POST /topicos`: Cria um novo tópico
-    - `GET /topicos`: Lista tópicos com paginação
-    - `GET /topicos/{id}`: Detalha um tópico específico
-    - `PUT /topicos/{id}`: Atualiza um tópico existente
-    - `DELETE /topicos/{id}`: Exclusão lógica de um tópico
-
-- 💬 **Gerenciamento de Respostas**
-    - `POST /topicos/{idTopico}/respostas`: Adiciona resposta a um tópico
-    - `GET /topicos/{idTopico}/respostas`: Lista respostas do tópico
-
-- 📃 **Documentação da API**
-    - Acessível via: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- 👤 **Cadastro e gerenciamento de perfis**
+- 📌 **CRUD completo de tópicos**
+- 💬 **Respostas a tópicos**
+- 📃 **Documentação interativa via Swagger**
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Java 17** — Linguagem principal
-- **Spring Boot 3.3.2** — Framework para aplicações web
-- **Spring Web** — Criação dos endpoints REST
-- **Spring Data JPA** — Comunicação com banco de dados
-- **Spring Security** — Autenticação e autorização
-- **JWT (java-jwt 4.4.0)** — Token seguro para autenticação
-- **Flyway** — Migração e versionamento do banco
-- **MySQL** — Banco de dados relacional
-- **Maven** — Gerenciador de dependências
-- **Lombok** — Redução de boilerplate
-- **Swagger (springdoc-openapi 2.5.0)** — Documentação automática da API
-- **JUnit** — Framework de testes
-- **H2** — Banco de dados em memória para testes
+- **Java 17**  
+- **Spring Boot 3.3.2**  
+- **Spring Web / Spring Security / Spring Data JPA**  
+- **JWT (java-jwt 4.4.0)**  
+- **MySQL + Flyway**  
+- **Maven**  
+- **Lombok**  
+- **Swagger (springdoc-openapi 2.5.0)**  
+- **JUnit + H2**  
 
 ---
 
 ## ▶️ Como Executar o Projeto
 
-### ✅ Pré-requisitos
-
-- [Java JDK 17+](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
-- [Apache Maven](https://maven.apache.org/download.cgi)
-- [MySQL Server 8+](https://dev.mysql.com/downloads/mysql/)
-- Cliente REST: [Postman](https://www.postman.com/downloads/) ou [Insomnia](https://insomnia.rest/download)
-
-### 🚦 Passos
-
-1. **Clone o repositório:**
-
-```bash
-git clone https://github.com/eliel2107/Challenge-ApiRestForumHub.git
-cd Challenge-ApiRestForumHub
-```
-
-2. **Crie o banco de dados no MySQL:**
-
-```sql
-CREATE DATABASE forumhub;
-```
-
-3. **Configure o arquivo `application.properties`:**
-
-```properties
-spring.application.name=forumhub
-spring.datasource.url=jdbc:mysql://localhost/forumhub
-spring.datasource.username=root
-spring.datasource.password=sua-senha
-
-spring.jpa.hibernate.ddl-auto=validate
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-
-app.security.token.secret=sua-chave-secreta-jwt
-```
-
-4. **Execute o projeto:**
-
-```bash
-mvn spring-boot:run
-```
-
-A aplicação estará disponível em: [http://localhost:8080](http://localhost:8080)
-
-5. **Documentação da API**  
-   Acesse via navegador: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
-
-6. **Para testar endpoints protegidos:**
-- Faça login via `POST /login`
-- Copie o token JWT retornado
-- Clique em "Authorize" no Swagger e cole no formato:
-
-```
-Bearer SEU_TOKEN_JWT
-```
+1. Clone o repositório  
+2. Crie o banco de dados `forumhub` no MySQL  
+3. Configure o arquivo `application.properties`  
+4. Execute o projeto com:  
+   ```bash
+   mvn spring-boot:run
+   ```  
+5. Acesse a API em: [http://localhost:8080](http://localhost:8080)  
+6. Documentação Swagger: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)  
 
 ---
 
@@ -133,26 +95,14 @@ Bearer SEU_TOKEN_JWT
 src/
 └── main/
     ├── java/br/com/eliel2107/APIRestforumHub/
-    │   ├── controller/        # Endpoints REST
-    │   │   ├── AutenticacaoController.java
-    │   │   ├── RespostaController.java
-    │   │   ├── TopicoController.java
-    │   │   └── UsuarioController.java
-    │   ├── dto/               # Data Transfer Objects
-    │   ├── infra/             # Segurança e exceções
-    │   ├── model/             # Entidades JPA
-    │   │   ├── Resposta.java
-    │   │   ├── StatusTopico.java
-    │   │   ├── Topico.java
-    │   │   └── Usuario.java
-    │   ├── repository/        # Interfaces JPA
+    │   ├── controller/        
+    │   ├── dto/               
+    │   ├── infra/             
+    │   ├── model/             
+    │   ├── repository/        
     │   └── ForumhubApplication.java
     └── resources/
-        ├── db/migration/      # Scripts Flyway
-        │   ├── V1__create-table-topicos.sql
-        │   ├── V2__create-table-usuarios.sql
-        │   ├── V3__insert-into-table-usuarios.sql
-        │   └── V4__create-table-respostas.sql
+        ├── db/migration/      
         ├── application.properties
         └── application-test.properties
 ```
@@ -161,47 +111,53 @@ src/
 
 ## ✅ Demonstração da Aplicação
 
-### 🖥️ Execução no Terminal
-![Execução no Terminal](Terminal.jpg)
+- Execução no terminal:  
+  ![Execução no Terminal](Terminal.jpg)
 
-### 🌐 Interface Swagger UI no Navegador
-![Interface Swagger UI](Navegador.jpg)
+- Interface no navegador (Swagger):  
+  ![Interface Swagger UI](Navegador.jpg)
 
 ---
 
-## 🎯 Funcionalidades Implementadas
+## 📌 Exemplo de Uso da API
 
-### 🔒 Sistema de Autenticação
-- Autenticação via JWT (JSON Web Token)
-- Endpoints protegidos com Spring Security
-- Configuração personalizada de segurança
+### Criar Tópico
 
-### 🗄️ Persistência de Dados
-- Integração com MySQL
-- Migrações automáticas via Flyway
-- Validação de entidades com Bean Validation
-- Relacionamentos JPA entre entidades
+**Request**:
+```http
+POST /topicos
+Content-Type: application/json
+Authorization: Bearer <token>
 
-### 📊 API REST Completa
-- Operações CRUD para tópicos, usuários e respostas
-- Paginação e ordenação de resultados
-- Status HTTP adequados para cada operação
-- Tratamento de exceções personalizado
+{
+  "titulo": "Como usar Spring Boot?",
+  "mensagem": "Estou iniciando no Spring Boot, alguém pode me ajudar?",
+  "autorId": 1
+}
+```
+
+**Response**:
+```json
+{
+  "id": 10,
+  "titulo": "Como usar Spring Boot?",
+  "mensagem": "Estou iniciando no Spring Boot, alguém pode me ajudar?",
+  "dataCriacao": "2025-08-18T15:32:00",
+  "status": "ABERTO",
+  "autor": "Eliel"
+}
+```
 
 ---
 
 ## 🧪 Testes
 
-O projeto inclui testes automatizados com:
-- **JUnit 5** para testes unitários
-- **Spring Boot Test** para testes de integração  
-- **H2 Database** para ambiente de testes
-- **AssertJ** para asserções mais legíveis
-
-Para executar os testes:
-```bash
-mvn test
-```
+- **JUnit 5** + **Spring Boot Test**  
+- Banco em memória com **H2**  
+- Execução dos testes:  
+  ```bash
+  mvn test
+  ```
 
 ---
 
@@ -209,8 +165,8 @@ mvn test
 
 | Método | Endpoint | Descrição | Autenticação |
 |--------|----------|-----------|--------------|
-| POST | `/login` | Autenticação de usuário | ❌ |
-| POST | `/usuarios` | Cadastro de usuário | ❌ |
+| POST | `/login` | Autenticar usuário | ❌ |
+| POST | `/usuarios` | Criar usuário | ❌ |
 | GET | `/topicos` | Listar tópicos | ✅ |
 | POST | `/topicos` | Criar tópico | ✅ |
 | GET | `/topicos/{id}` | Detalhar tópico | ✅ |
@@ -221,6 +177,25 @@ mvn test
 
 ---
 
+## 🚀 Roadmap
+
+- [ ] Deploy em nuvem (Heroku/AWS)  
+- [ ] CI/CD com GitHub Actions  
+- [ ] Melhorar cobertura de testes  
+- [ ] Adicionar cache com Redis  
+
+---
+
+## 🤝 Contribuição
+
+1. Faça um **fork** do projeto  
+2. Crie uma branch (`git checkout -b feature/nova-funcionalidade`)  
+3. Commit suas mudanças (`git commit -m 'feat: nova funcionalidade'`)  
+4. Push para a branch (`git push origin feature/nova-funcionalidade`)  
+5. Abra um **Pull Request**  
+
+---
+
 ## 👨‍💻 Autor
 
 <p align="center">
@@ -228,32 +203,32 @@ mvn test
 </p>
 
 <p align="center">
-  Desenvolvido por <strong>Eliel</strong>
+  Desenvolvido por <strong>Eliel Mesquita Cunha</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/eliel2107" target="_blank">
-    <img src="https://img.shields.io/badge/-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+    <img src="https://img.shields.io/badge/-GitHub-181717?style=for-the-badge&logo=github&logoColor=white">
   </a>
   &nbsp;
-  <a href="https://www.linkedin.com/in/eliel-mesquita0799/)" target="_blank">
-    <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
+  <a href="https://www.linkedin.com/in/eliel-mesquita0799/" target="_blank">
+    <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white">
   </a>
 </p>
-
-Feito por **Eliel Mesquita Cunha**
 
 ---
 
 ## 🎓 Agradecimentos
 
-Projeto desenvolvido durante o Challenge Back-End da Alura, como parte do aprendizado em desenvolvimento Java com Spring Boot. Um agradecimento especial à Alura pela oportunidade de colocar em prática os conhecimentos adquiridos durante o curso.
+Projeto desenvolvido durante o *Challenge Back-End da Alura*.  
+Agradecimento especial à **Alura** pela oportunidade de aplicar os conhecimentos adquiridos em Java e Spring Boot.  
 
 ---
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está sob a licença MIT.  
+Veja o arquivo [LICENSE](LICENSE) para mais detalhes.  
 
 ---
 
