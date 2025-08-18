@@ -1,5 +1,9 @@
 # 🚀 FórumHub API - Challenge Back End Alura
 
+<p align="center">
+  <img src="image.png" alt="FórumHub Banner" width="800"/>
+</p>
+
 Este repositório contém a **API RESTful do FórumHub**, um projeto desenvolvido como parte do *Challenge Back End* da Alura.  
 A aplicação simula o back-end de um fórum de discussão, permitindo que usuários gerenciem tópicos, respostas e perfis de forma segura e estruturada.
 
